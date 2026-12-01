@@ -170,6 +170,7 @@ const handlePlaceOrder = (event) => {
                             type="text"
                             name="fullName"
                             placeholder="Full Name"
+                            defaultValue={currentUser?.name || ""}
                             required
                         />
 
@@ -177,6 +178,7 @@ const handlePlaceOrder = (event) => {
                             type="email"
                             name="email"
                             placeholder="Email Address"
+                            defaultValue={currentUser?.email || ""}
                             required
                         />
 
