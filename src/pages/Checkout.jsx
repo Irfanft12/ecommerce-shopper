@@ -22,7 +22,7 @@ export default function Checkout() {
     const [isSubmitting, setIsSubmitting] = useState(false)
     const [saveAddress, setSaveAddress] = useState(true)
     
-    const [savedAddress] = useState(() => {
+    const [savedAddress, setSavedAddress] = useState(() => {
         try {
             const saved = localStorage.getItem(
                 `deliveryInfo_${currentUser?.email}`
