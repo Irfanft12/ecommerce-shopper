@@ -315,18 +315,35 @@ const handlePlaceOrder = (event) => {
                             required
                         />
 
-                        <label className="save-address-option">
-                            <input
-                                type="checkbox"
-                                checked={saveAddress}
-                                onChange={(e) => setSaveAddress(e.target.checked)}
-                            />
-                            Save this address for future orders
-                        </label>
-
-                        <button type="submit" disabled={isSubmitting}>
-                            {isSubmitting ? "PLACING ORDER..." : "PLACE ORDER"}
-                        </button>
+                        {!isEditingAddress && (
+                            <label className="save-address-option">
+                                <input
+                                    type="checkbox"
+                                    checked={saveAddress}
+                                    onChange={(e) => setSaveAddress(e.target.checked)}
+                                />
+                                Save this address for future orders
+                            </label>
+                        )}
+                        
+                        <div className="checkout-form-actions">
+                            <button type="submit" disabled={isSubmitting}>
+                                {isEditingAddress
+                                    ? "SAVE ADDRESS"
+                                    : isSubmitting
+                                        ? "PLACING ORDER..."
+                                        : "PLACE ORDER"}
+                            </button>
+                        
+                            {isEditingAddress && (
+                                <button
+                                    type="button"
+                                    onClick={() => setIsEditingAddress(false)}
+                                >
+                                    CANCEL
+                                </button>
+                            )}
+                        </div>
                     </form>
                 </div>
 
