@@ -1,10 +1,12 @@
 
 import { useContext, useEffect, useState } from "react"
+import { useNavigate } from "react-router-dom"
 import { ShopContext } from "../context/shopContext"
 
 import "./css/loginsignup.css"
 
 export default function LoginSignup() {
+    const navigate = useNavigate()
     const { closeMobileMenu } = useContext(ShopContext)
     const [isLogin, setIsLogin] = useState(true)
 
@@ -46,6 +48,33 @@ export default function LoginSignup() {
             alert("Account created successfully!")
     
             setIsLogin(true)
+        } else {
+            const users = JSON.parse(localStorage.getItem("users")) || []
+        
+            const existingUser = users.find(
+                user => user.email === email
+            )
+        
+            if (!existingUser) {
+                alert("No account found with this email.")
+                return
+            }
+        
+            if (existingUser.password !== password) {
+                alert("Incorrect password.")
+                return
+            }
+        
+            const loggedInUser = {
+                name: existingUser.name,
+                email: existingUser.email
+            }
+        
+            localStorage.setItem("currentUser", JSON.stringify(loggedInUser))
+        
+            alert("Login successful!")
+        
+            navigate("/")
         }
     }
 
