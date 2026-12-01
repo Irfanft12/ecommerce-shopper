@@ -80,6 +80,9 @@
 .loginsignup-container button.auth-toggle-btn:hover {
     text-decoration: underline;
 }
+.loginsignup-container button.auth-toggle-btn:focus {
+    ouline: none;
+}
 @media (max-width: 767px) {
     .loginsignup {
         padding-top: 50px;
