@@ -13,7 +13,8 @@ export default function Checkout() {
         appliedPromoCode,
         clearCart,        
         closeMobileMenu,
-        saveOrder
+        saveOrder,
+        currentUser
     } = useContext(ShopContext)
 
     const navigate = useNavigate()
@@ -22,7 +23,13 @@ export default function Checkout() {
 
     useEffect(() => {
         closeMobileMenu()
-    }, [closeMobileMenu])
+    
+        if (!currentUser) {
+            navigate("/login", {
+                state: { from: "/checkout" }
+            })
+        }
+    }, [closeMobileMenu, currentUser, navigate])
 
     const cartProducts = Object.entries(cartItems)
         .filter(([, quantity]) => quantity > 0)
