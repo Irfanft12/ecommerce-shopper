@@ -88,8 +88,6 @@ const handlePlaceOrder = (event) => {
             `deliveryInfo_${currentUser.email}`,
             JSON.stringify(deliveryInfo)
         )
-    } else {
-        localStorage.removeItem(`deliveryInfo_${currentUser.email}`)
     }
 
     const order = {
