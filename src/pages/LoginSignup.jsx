@@ -43,9 +43,13 @@ export default function LoginSignup() {
                         ? "Don't have an account?"
                         : "Already have an account?"}
 
-                    <span onClick={() => setIsLogin(!isLogin)}>
-                        {isLogin ? " Sign up here" : " Login here"}
-                    </span>
+                    <button
+                        type="button"
+                        onClick={() => setIsLogin(!isLogin)}
+                        className="auth-toggle-btn"
+                    >
+                        {isLogin ? "Sign up here" : "Login here"}
+                    </button>
                 </p>
 
                 {!isLogin && (
