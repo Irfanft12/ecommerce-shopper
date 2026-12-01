@@ -119,6 +119,17 @@ const handlePlaceOrder = (event) => {
     clearCart()
 }
 
+    const handleClearAddress = () => {
+        const confirmClear = window.confirm(
+            "Are you sure you want to remove your saved delivery address?"
+        )
+    
+        if (!confirmClear) return
+    
+        localStorage.removeItem(`deliveryInfo_${currentUser.email}`)
+        setSavedAddress({})
+        setSaveAddress(false)
+    }
 
     if (orderDetails) {
         return (
