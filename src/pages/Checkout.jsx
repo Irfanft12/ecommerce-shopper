@@ -21,6 +21,18 @@ export default function Checkout() {
     const [orderDetails, setOrderDetails] = useState(null)
     const [isSubmitting, setIsSubmitting] = useState(false)
 
+    const [savedAddress] = useState(() => {
+        try {
+            const saved = localStorage.getItem(
+                `deliveryInfo_${currentUser?.email}`
+            )
+    
+            return saved ? JSON.parse(saved) : {}
+        } catch {
+            return {}
+        }
+    })
+
     useEffect(() => {
         closeMobileMenu()
     
@@ -61,6 +73,19 @@ const handlePlaceOrder = (event) => {
     setIsSubmitting(true)
 
     const formData = new FormData(event.currentTarget)
+
+    const deliveryInfo = {
+        phone: formData.get("phone"),
+        address: formData.get("address"),
+        city: formData.get("city"),
+        state: formData.get("state"),
+        pinCode: formData.get("pinCode")
+    }
+    
+    localStorage.setItem(
+        `deliveryInfo_${currentUser.email}`,
+        JSON.stringify(deliveryInfo)
+    )
 
     const order = {
         orderNumber: `SHOP-${Date.now().toString().slice(-8)}`,
@@ -186,6 +211,7 @@ const handlePlaceOrder = (event) => {
                             type="tel"
                             name="phone"
                             placeholder="Phone Number"
+                            defaultValue={savedAddress.phone || ""}
                             pattern="[6-9][0-9]{9}"
                             maxLength="10"
                             title="Enter a valid 10-digit Indian mobile number"
@@ -196,6 +222,7 @@ const handlePlaceOrder = (event) => {
                             type="text"
                             name="address"
                             placeholder="Street Address"
+                            defaultValue={savedAddress.address || ""}
                             required
                         />
 
@@ -204,6 +231,7 @@ const handlePlaceOrder = (event) => {
                                 type="text"
                                 name="city"
                                 placeholder="City"
+                                defaultValue={savedAddress.city || ""}
                                 required
                             />
 
@@ -211,6 +239,7 @@ const handlePlaceOrder = (event) => {
                                 type="text"
                                 name="state"
                                 placeholder="State"
+                                defaultValue={savedAddress.state || ""}
                                 required
                             />
                         </div>
@@ -219,6 +248,7 @@ const handlePlaceOrder = (event) => {
                             type="text"
                             name="pinCode"
                             placeholder="PIN Code"
+                            defaultValue={savedAddress.pinCode || ""}
                             pattern="[0-9]{6}"
                             maxLength="6"
                             title="Enter a valid 6-digit PIN code"
