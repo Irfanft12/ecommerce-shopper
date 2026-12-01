@@ -1,5 +1,5 @@
 import { useContext, useEffect, useRef } from "react";
-
+import { useNavigate } from "react-router-dom";
 import logo from "../../assets/logo.png"
 import cartIcon from "../../assets/cart_icon.png"
 import { Link, NavLink } from "react-router-dom";
@@ -9,7 +9,22 @@ import "./Navbar.css";
 
 
 export default function Navbar() {
-    const {showMenu, toggleMobileMenu, closeMobileMenu, getTotalCartItems} = useContext(ShopContext)
+    const {
+    showMenu,
+    toggleMobileMenu,
+    closeMobileMenu,
+    getTotalCartItems,
+    currentUser,
+    setCurrentUser
+} = useContext(ShopContext)
+
+const navigate = useNavigate()
+
+const handleLogout = () => {
+    localStorage.removeItem("currentUser")
+    setCurrentUser(null)
+    navigate("/")
+}
     const navbarRef = useRef(null)
 
 useEffect(() => {
@@ -69,7 +84,16 @@ useEffect(() => {
                 </li>
             </ul>
             <div className="nav-login-cart">
-                <Link to="/login"><button>Login</button></Link>
+                 {currentUser ? (
+                    <div className="nav-user">
+                        <span>Hi, {currentUser.name}</span>
+                        <button onClick={handleLogout}>Logout</button>
+                    </div>
+                ) : (
+                    <Link to="/login">
+                        <button>Login</button>
+                    </Link>
+                )}
                 <Link className="cart-link" to="/cart"><img className="cart-icon" src={cartIcon} alt="" /></Link>
                 <div className="nav-cart-count">{getTotalCartItems()}</div>
                 <button className="menu-icon" onClick={() => toggleMobileMenu()}><AiOutlineMenu size="25px" /></button>
