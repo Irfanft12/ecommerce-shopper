@@ -20,7 +20,8 @@ export default function Checkout() {
     const navigate = useNavigate()
     const [orderDetails, setOrderDetails] = useState(null)
     const [isSubmitting, setIsSubmitting] = useState(false)
-
+    const [saveAddress, setSaveAddress] = useState(true)
+    
     const [savedAddress] = useState(() => {
         try {
             const saved = localStorage.getItem(
