@@ -7,7 +7,7 @@ import "./css/loginsignup.css"
 
 export default function LoginSignup() {
     const navigate = useNavigate()
-    const { closeMobileMenu } = useContext(ShopContext)
+    const { closeMobileMenu, setCurrentUser } = useContext(ShopContext)
     const [isLogin, setIsLogin] = useState(true)
 
     useEffect(() => {
@@ -71,6 +71,7 @@ export default function LoginSignup() {
             }
         
             localStorage.setItem("currentUser", JSON.stringify(loggedInUser))
+            setCurrentUser(loggedInUser)
         
             alert("Login successful!")
         
