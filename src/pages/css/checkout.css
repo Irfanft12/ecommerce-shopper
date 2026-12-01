@@ -411,6 +411,11 @@
     color: #ffffff;
 }
 
+.edit-address-button:focus,
+.clear-address-button:focus {
+    outline: 0;
+}
+
 .edit-address-button:focus-visible,
 .clear-address-button:focus-visible {
     outline: 2px solid #ff5a5a;
