@@ -378,5 +378,22 @@
     flex-shrink: 0;
     accent-color: #ff5a5a;
 }
+.clear-address-button {
+    display: block;
+    margin: 0 0 18px auto;
+    padding: 8px 12px;
+    border: 1px solid #ff5a5a;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #ff5a5a;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
 
+.clear-address-button:hover {
+    background: #ff5a5a;
+    color: #ffffff;
+}
 
