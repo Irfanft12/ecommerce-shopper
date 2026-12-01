@@ -407,6 +407,7 @@
 .edit-address-button:hover,
 .clear-address-button:hover {
     background: #ff5a5a;
+    border-color: #ff5a5a;
     color: #ffffff;
 }
 
