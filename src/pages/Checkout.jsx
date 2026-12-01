@@ -256,6 +256,15 @@ const handlePlaceOrder = (event) => {
                             required
                         />
 
+                        <label className="save-address-option">
+                            <input
+                                type="checkbox"
+                                checked={saveAddress}
+                                onChange={(e) => setSaveAddress(e.target.checked)}
+                            />
+                            Save this address for future orders
+                        </label>
+
                         <button type="submit" disabled={isSubmitting}>
                             {isSubmitting ? "PLACING ORDER..." : "PLACE ORDER"}
                         </button>
