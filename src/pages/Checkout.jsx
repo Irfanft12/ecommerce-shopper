@@ -132,6 +132,31 @@ const handlePlaceOrder = (event) => {
         setSaveAddress(false)
     }
 
+    const handleSaveAddress = (event) => {
+        event.preventDefault()
+    
+        const formData = new FormData(event.currentTarget)
+    
+        const updatedAddress = {
+            phone: formData.get("phone"),
+            address: formData.get("address"),
+            city: formData.get("city"),
+            state: formData.get("state"),
+            pinCode: formData.get("pinCode")
+        }
+    
+        localStorage.setItem(
+            `deliveryInfo_${currentUser.email}`,
+            JSON.stringify(updatedAddress)
+        )
+    
+        setSavedAddress(updatedAddress)
+        setSaveAddress(true)
+        setIsEditingAddress(false)
+    
+        alert("Saved address updated successfully!")
+    }
+
     if (orderDetails) {
         return (
             <div className="checkout">
