@@ -63,17 +63,21 @@
 .loginsignup-agree input {
     margin-top: 5px;
 }
-.auth-toggle-btn {
+.loginsignup-container button.auth-toggle-btn {
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
     background: none;
     border: none;
     color: #ff4141;
     font-size: inherit;
     font-weight: 600;
     cursor: pointer;
-    padding: 0;
+    display: inline;
 }
 
-.auth-toggle-btn:hover {
+.loginsignup-container button.auth-toggle-btn:hover {
     text-decoration: underline;
 }
 @media (max-width: 767px) {
