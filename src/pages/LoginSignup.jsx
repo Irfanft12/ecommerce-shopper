@@ -1,12 +1,13 @@
-
 import { useContext, useEffect, useState } from "react"
-import { useNavigate } from "react-router-dom"
+import { useLocation, useNavigate } from "react-router-dom"
 import { ShopContext } from "../context/shopContext"
 
 import "./css/loginsignup.css"
 
 export default function LoginSignup() {
     const navigate = useNavigate()
+    const location = useLocation()
+    const redirectPath = location.state?.from || "/"
     const { closeMobileMenu, setCurrentUser } = useContext(ShopContext)
     const [isLogin, setIsLogin] = useState(true)
 
@@ -75,7 +76,7 @@ export default function LoginSignup() {
         
             alert("Login successful!")
         
-            navigate("/")
+            navigate(redirectPath, { replace: true })
         }
     }
 
