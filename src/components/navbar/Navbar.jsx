@@ -86,7 +86,7 @@ useEffect(() => {
             <div className="nav-login-cart">
                  {currentUser ? (
                     <div className="nav-user">
-                        <span>Hi, {currentUser.name}</span>
+                        <span>Hi, {`${currentUser.name} `}</span>
                         <button onClick={handleLogout}>Logout</button>
                     </div>
                 ) : (
