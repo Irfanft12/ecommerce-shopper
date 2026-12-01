@@ -83,10 +83,14 @@ const handlePlaceOrder = (event) => {
         pinCode: formData.get("pinCode")
     }
     
-    localStorage.setItem(
-        `deliveryInfo_${currentUser.email}`,
-        JSON.stringify(deliveryInfo)
-    )
+    if (saveAddress) {
+        localStorage.setItem(
+            `deliveryInfo_${currentUser.email}`,
+            JSON.stringify(deliveryInfo)
+        )
+    } else {
+        localStorage.removeItem(`deliveryInfo_${currentUser.email}`)
+    }
 
     const order = {
         orderNumber: `SHOP-${Date.now().toString().slice(-8)}`,
