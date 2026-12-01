@@ -5,6 +5,14 @@ import allProducts from "../assets/all_product"
 export const ShopContext = createContext(null)
 
 const ShopContextProvider = (props) => {
+    const [currentUser, setCurrentUser] = useState(() => {
+        try {
+            const savedUser = localStorage.getItem("currentUser")
+            return savedUser ? JSON.parse(savedUser) : null
+        } catch {
+            return null
+        }
+    })
     const [cartItems, setCartItems] = useState(() => {
         try {
             const savedCart = localStorage.getItem("cartItems")
@@ -148,7 +156,9 @@ const ShopContextProvider = (props) => {
         appliedPromoCode,
         applyPromoCode,
         removePromoCode,
-        getDiscountedCartAmount
+        getDiscountedCartAmount,
+        currentUser,
+        setCurrentUser,
     }
 
     return (
