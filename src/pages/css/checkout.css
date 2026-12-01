@@ -362,4 +362,21 @@
     color: #232f3e;
 }
 
+.save-address-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.checkout-form .save-address-option input {
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    padding: 0;
+    flex-shrink: 0;
+    accent-color: #ff5a5a;
+}
+
 
