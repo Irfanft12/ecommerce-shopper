@@ -117,6 +117,9 @@
     .menu-icon {
         display: none;
     }
+    .nav-login-cart button {
+        margin-left:  10px;
+    }
 }
 
 @media (max-width: 767px) {
