@@ -184,6 +184,15 @@ const handlePlaceOrder = (event) => {
             <div className="checkout-container">
                 <div className="checkout-details">
                     <h2>Delivery Information</h2>
+                    {Object.keys(savedAddress).length > 0 && (
+                        <button
+                            type="button"
+                            className="clear-address-button"
+                            onClick={handleClearAddress}
+                        >
+                            Clear Saved Address
+                        </button>
+                    )}
                     <div className="checkout-navigation">
                         <button
                             type="button"
