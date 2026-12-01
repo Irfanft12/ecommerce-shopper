@@ -14,43 +14,39 @@ export default function LoginSignup() {
 
     const handleSubmit = (event) => {
         event.preventDefault()
+    
+        const formData = new FormData(event.currentTarget)
+    
+        const name = formData.get("name")?.trim()
+        const email = formData.get("email")?.trim().toLowerCase()
+        const password = formData.get("password")
 
-        const handleSubmit = (event) => {
-    event.preventDefault()
+        if (!isLogin) {
+            const users = JSON.parse(localStorage.getItem("users")) || []
+    
+            const existingUser = users.find(
+                user => user.email === email
+            )
+    
+            if (existingUser) {
+                alert("This email is already registered.")
+                return
+            }
+    
+            const newUser = {
+                name,
+                email,
+                password
+            }
 
-    const formData = new FormData(event.currentTarget)
-
-    const name = formData.get("name")?.trim()
-    const email = formData.get("email")?.trim().toLowerCase()
-    const password = formData.get("password")
-
-    if (!isLogin) {
-        const users = JSON.parse(localStorage.getItem("users")) || []
-
-        const existingUser = users.find(
-            user => user.email === email
-        )
-
-        if (existingUser) {
-            alert("This email is already registered.")
-            return
+            users.push(newUser)
+    
+            localStorage.setItem("users", JSON.stringify(users))
+    
+            alert("Account created successfully!")
+    
+            setIsLogin(true)
         }
-
-        const newUser = {
-            name,
-            email,
-            password
-        }
-
-        users.push(newUser)
-
-        localStorage.setItem("users", JSON.stringify(users))
-
-        alert("Account created successfully!")
-
-        setIsLogin(true)
-    }
-}
     }
 
     return (
