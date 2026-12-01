@@ -247,7 +247,7 @@ const handlePlaceOrder = (event) => {
                         </button>
                     </div>
                     <form
-                        key={JSON.stringify(savedAddress)}
+                        key={`${JSON.stringify(savedAddress)}-${isEditingAddress}`}
                         className="checkout-form"
                         onSubmit={isEditingAddress ? handleSaveAddress : handlePlaceOrder}
                     >
