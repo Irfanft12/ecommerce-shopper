@@ -21,6 +21,7 @@ export default function Checkout() {
     const [orderDetails, setOrderDetails] = useState(null)
     const [isSubmitting, setIsSubmitting] = useState(false)
     const [saveAddress, setSaveAddress] = useState(true)
+    const [isEditingAddress, setIsEditingAddress] = useState(false)
     
     const [savedAddress, setSavedAddress] = useState(() => {
         try {
