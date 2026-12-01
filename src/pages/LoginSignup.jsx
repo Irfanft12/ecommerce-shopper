@@ -40,8 +40,8 @@ export default function LoginSignup() {
 
                 <p className="logingsignup-login">
                     {isLogin
-                        ? "Don't have an account?"
-                        : "Already have an account?"}
+                        ? "Don't have an account? "
+                        : "Already have an account? "}
 
                     <button
                         type="button"
