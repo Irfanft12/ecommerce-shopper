@@ -267,6 +267,7 @@ const handlePlaceOrder = (event) => {
                             required
                         />
 
+                        
                         <input
                             type="tel"
                             name="phone"
@@ -275,8 +276,15 @@ const handlePlaceOrder = (event) => {
                             pattern="[6-9][0-9]{9}"
                             maxLength="10"
                             title="Enter a valid 10-digit Indian mobile number"
+                            onInvalid={(e) =>
+                                e.target.setCustomValidity(
+                                    "Please enter a valid 10-digit mobile number starting with 6, 7, 8 or 9."
+                                )
+                            }
+                            onInput={(e) => e.target.setCustomValidity("")}
                             required
                         />
+
 
                         <input
                             type="text"
