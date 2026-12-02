@@ -413,6 +413,8 @@
 
 .edit-address-button:focus,
 .clear-address-button:focus {
+    background: #ff5a5a;
+    border-color: #ff5a5a;
     outline: 0;
 }
 
