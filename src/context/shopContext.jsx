@@ -13,9 +13,13 @@ const ShopContextProvider = (props) => {
             return null
         }
     })
-    const [cartItems, setCartItems] = useState(() => {
+   const [cartItems, setCartItems] = useState(() => {
         try {
-            const savedCart = localStorage.getItem("cartItems")
+            const cartKey = currentUser
+                ? `cartItems_${currentUser.email}`
+                : "cartItems_guest"
+    
+            const savedCart = localStorage.getItem(cartKey)
             return savedCart ? JSON.parse(savedCart) : {}
         } catch {
             return {}
@@ -32,8 +36,12 @@ const ShopContextProvider = (props) => {
     })
 
     useEffect(() => {
-        localStorage.setItem("cartItems", JSON.stringify(cartItems))
-    }, [cartItems])
+        const cartKey = currentUser
+            ? `cartItems_${currentUser.email}`
+            : "cartItems_guest"
+    
+        localStorage.setItem(cartKey, JSON.stringify(cartItems))
+    }, [cartItems, currentUser])
 
     useEffect(() => {
         localStorage.setItem("orders", JSON.stringify(orders))
@@ -81,6 +89,25 @@ const ShopContextProvider = (props) => {
         setCartItems({})
         setAppliedPromoCode("")
         setDiscountPercentage(0)
+    }
+
+    const loginUser = (user) => {
+        try {
+            const savedCart = localStorage.getItem(
+                `cartItems_${user.email}`
+            )
+    
+            setCartItems(savedCart ? JSON.parse(savedCart) : {})
+        } catch {
+            setCartItems({})
+        }
+    
+        setCurrentUser(user)
+    }
+    
+    const logoutUser = () => {
+        setCartItems({})
+        setCurrentUser(null)
     }
 
     const saveOrder = (order) => {
@@ -159,6 +186,8 @@ const ShopContextProvider = (props) => {
         getDiscountedCartAmount,
         currentUser,
         setCurrentUser,
+        loginUser,
+        logoutUser,
     }
 
     return (
