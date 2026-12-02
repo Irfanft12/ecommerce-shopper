@@ -15,14 +15,14 @@ export default function Navbar() {
     closeMobileMenu,
     getTotalCartItems,
     currentUser,
-    setCurrentUser
+    logoutUser
 } = useContext(ShopContext)
 
 const navigate = useNavigate()
 
 const handleLogout = () => {
     localStorage.removeItem("currentUser")
-    setCurrentUser(null)
+    logoutUser()
     navigate("/")
 }
     const navbarRef = useRef(null)
