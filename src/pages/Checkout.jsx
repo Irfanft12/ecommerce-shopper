@@ -350,12 +350,27 @@ const handlePlaceOrder = (event) => {
                 <div className="checkout-summary">
                     <h2>Order Summary</h2>
 
+                    
                     {cartProducts.map(item => (
-                        <div key={`${item.id}_${item.size}`}>
-                            <p>{item.name}</p>
-                            <p>Size: {item.size}</p>
-                            <p>Quantity: {item.quantity}</p>
-                            <p>${item.new_price * item.quantity}</p>
+                        <div
+                            className="checkout-summary-item"
+                            key={`${item.id}_${item.size}`}
+                        >
+                            <img
+                                src={item.image}
+                                alt={item.name}
+                            />
+                    
+                            <div className="checkout-summary-item-details">
+                                <p className="checkout-summary-item-name">
+                                    {item.name}
+                                </p>
+                                <p>Size: {item.size}</p>
+                                <p>Quantity: {item.quantity}</p>
+                                <strong>
+                                    ${(item.new_price * item.quantity).toFixed(2)}
+                                </strong>
+                            </div>
                         </div>
                     ))}
 
