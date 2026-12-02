@@ -503,5 +503,14 @@
     font-size: 15px;
 }
 
+.checkout-form input:user-invalid {
+    border-color: #ff5a5a;
+}
+
+.checkout-form input:user-invalid:focus {
+    border-color: #e94343;
+    box-shadow: 0 0 0 2px rgba(255, 90, 90, 0.12);
+}
+
 
 
