@@ -28,7 +28,13 @@ export default function OrderHistory() {
                         >
                             <div className="order-history-header">
                                 <div>
-                                    <h3>{order.orderNumber}</h3>
+                                    <div className="order-history-title">
+                                        <h3>{order.orderNumber}</h3>
+                                        <span className="order-status-confirmed">
+                                            Confirmed
+                                        </span>
+                                    </div>
+                                
                                     <p>
                                         {new Date(order.date).toLocaleDateString()}
                                     </p>
