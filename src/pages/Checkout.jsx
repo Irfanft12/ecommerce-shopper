@@ -185,6 +185,18 @@ const handlePlaceOrder = (event) => {
                         <span>Order Total</span>
                         <strong>${orderDetails.total}</strong>
                     </div>
+                    
+                    <div>
+                        <span>Order Date</span>
+                        <strong>
+                            {new Date(orderDetails.date).toLocaleDateString("en-IN", {
+                                day: "numeric",
+                                month: "long",
+                                year: "numeric"
+                            })}
+                        </strong>
+                    </div>
+
                 </div>
 
                 <p className="order-demo-note">
