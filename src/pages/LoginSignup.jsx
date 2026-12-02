@@ -8,7 +8,7 @@ export default function LoginSignup() {
     const navigate = useNavigate()
     const location = useLocation()
     const redirectPath = location.state?.from || "/"
-    const { closeMobileMenu, setCurrentUser } = useContext(ShopContext)
+    const { closeMobileMenu, loginUser } = useContext(ShopContext)
     const [isLogin, setIsLogin] = useState(true)
 
     useEffect(() => {
@@ -72,7 +72,7 @@ export default function LoginSignup() {
             }
         
             localStorage.setItem("currentUser", JSON.stringify(loggedInUser))
-            setCurrentUser(loggedInUser)
+            loginUser(loggedInUser)
         
             alert("Login successful!")
         
