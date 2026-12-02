@@ -312,6 +312,7 @@ const handlePlaceOrder = (event) => {
                             />
                         </div>
 
+                        
                         <input
                             type="text"
                             name="pinCode"
@@ -320,8 +321,15 @@ const handlePlaceOrder = (event) => {
                             pattern="[0-9]{6}"
                             maxLength="6"
                             title="Enter a valid 6-digit PIN code"
+                            onInvalid={(e) =>
+                                e.target.setCustomValidity(
+                                    "Please enter a valid 6-digit PIN code."
+                                )
+                            }
+                            onInput={(e) => e.target.setCustomValidity("")}
                             required
                         />
+
 
                         {!isEditingAddress && (
                             <label className="save-address-option">
