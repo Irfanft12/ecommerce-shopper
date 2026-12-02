@@ -513,4 +513,28 @@
 }
 
 
+.order-success-address {
+    margin: 25px 0;
+    padding: 20px;
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
+    background: #fafafa;
+    text-align: left;
+}
+
+.order-success-address h3 {
+    margin: 0 0 14px;
+    color: #232f3e;
+    font-size: 18px;
+}
+
+.order-success-address p {
+    margin: 7px 0;
+    color: #555555;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+
 
