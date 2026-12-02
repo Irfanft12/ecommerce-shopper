@@ -198,6 +198,18 @@ const handlePlaceOrder = (event) => {
                     </div>
 
                 </div>
+                
+                <div className="order-success-address">
+                    <h3>Delivery Address</h3>
+                
+                    <p>{orderDetails.name}</p>
+                    <p>{orderDetails.address}</p>
+                    <p>
+                        {orderDetails.city}, {orderDetails.state} - {orderDetails.pinCode}
+                    </p>
+                    <p>Phone: {orderDetails.phone}</p>
+                </div>
+
 
                 <p className="order-demo-note">
                     This is a demo order. No actual payment has been
