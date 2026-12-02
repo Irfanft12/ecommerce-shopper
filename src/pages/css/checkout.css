@@ -415,6 +415,7 @@
 .clear-address-button:focus {
     background: #ff5a5a;
     border-color: #ff5a5a;
+    color: #ffffff;
     outline: 0;
 }
 
