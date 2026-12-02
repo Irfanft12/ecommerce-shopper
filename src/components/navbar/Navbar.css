@@ -233,8 +233,39 @@
 }
 
 @media (max-width: 767px) {
-    .nav-user {
+    .navbar {
+        justify-content: space-between;
+        padding: 12px 10px;
+        gap: 5px;
+    }
+
+    .nav-logo {
+        gap: 5px;
+        flex-shrink: 1;
+        min-width: 0;
+    }
+
+    .nav-logo img {
+        width: 55px;
+    }
+
+    .nav-logo p {
+        font-size: 16px;
+        white-space: nowrap;
+    }
+
+    .nav-menu {
+        display: none;
+    }
+
+    .nav-login-cart {
         gap: 6px;
+        position: relative;
+        flex-shrink: 0;
+    }
+
+    .nav-user {
+        gap: 4px;
     }
 
     .nav-user span {
@@ -242,7 +273,29 @@
     }
 
     .nav-login-cart .nav-user button {
-        padding: 6px 10px;
-        font-size: 12px;
+        height: 34px;
+        padding: 5px 8px;
+        font-size: 11px;
+    }
+
+    .cart-icon {
+        width: 25px;
+    }
+
+    .nav-cart-count {
+        position: absolute;
+        margin: 0;
+        right: 27px;
+        top: 0;
+        width: 18px;
+        height: 18px;
+        font-size: 11px;
+    }
+
+    .nav-login-cart button.menu-icon {
+        padding: 0;
+        border: 0;
+        width: 26px;
+        height: 30px;
     }
 }
