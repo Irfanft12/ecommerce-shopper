@@ -4,7 +4,11 @@ import { ShopContext } from "../context/shopContext"
 import "./css/orderHistory.css"
 
 export default function OrderHistory() {
-    const { orders, closeMobileMenu } = useContext(ShopContext)
+    const { orders, closeMobileMenu, currentUser } = useContext(ShopContext)
+
+    const userOrders = orders.filter(
+        order => order.email === currentUser?.email
+    )
 
     useEffect(() => {
         closeMobileMenu()
@@ -14,14 +18,14 @@ export default function OrderHistory() {
         <div className="order-history">
             <h1>My Orders</h1>
 
-            {orders.length === 0 ? (
+            {userOrders.length === 0 ? (
                 <div className="order-history-empty">
                     <h2>No orders yet</h2>
                     <p>Your placed orders will appear here.</p>
                 </div>
             ) : (
                 <div className="order-history-list">
-                    {orders.map(order => (
+                    {userOrders.map(order => (
                         <div
                             className="order-history-card"
                             key={order.orderNumber}
