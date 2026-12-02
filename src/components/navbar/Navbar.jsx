@@ -87,7 +87,14 @@ useEffect(() => {
                  {currentUser ? (
                     <div className="nav-user">
                         <span>Hi, {currentUser.name}</span>
-                        <button onClick={handleLogout}>Logout</button>
+                    
+                        <button onClick={() => navigate("/orders")}>
+                            My Orders
+                        </button>
+                    
+                        <button onClick={handleLogout}>
+                            Logout
+                        </button>
                     </div>
                 ) : (
                     <Link to="/login">
