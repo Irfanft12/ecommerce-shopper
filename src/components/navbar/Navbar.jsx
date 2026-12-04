@@ -88,10 +88,14 @@ useEffect(() => {
                     <div className="nav-user">
                         <span>Hi, {currentUser.name}</span>
                     
+                        <button onClick={() => navigate("/account")}>
+                            My Account
+                        </button>
+                        
                         <button onClick={() => navigate("/orders")}>
                             My Orders
                         </button>
-                    
+                        
                         <button onClick={handleLogout}>
                             Logout
                         </button>
