@@ -1,0 +1,115 @@
+
+.my-account {
+    max-width: 1000px;
+    margin: 60px auto 100px;
+    padding: 0 30px;
+    color: #232f3e;
+}
+
+.my-account > h1 {
+    margin-bottom: 35px;
+    font-size: 36px;
+}
+
+.account-section {
+    margin-bottom: 30px;
+    padding: 30px;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+.account-section h2 {
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+.account-section > p {
+    margin-bottom: 20px;
+    color: #666666;
+    font-size: 15px;
+}
+
+.account-section form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.account-section label {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.account-section input {
+    width: 100%;
+    max-width: 450px;
+    height: 46px;
+    padding: 0 12px;
+    border: 1px solid #d9d9d9;
+    border-radius: 4px;
+    outline: none;
+    font-family: inherit;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.account-section input:focus {
+    border-color: #ff5a5a;
+}
+
+.account-section button {
+    min-width: 180px;
+    height: 48px;
+    margin-top: 10px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 4px;
+    background: #ff5a5a;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.account-section button:hover {
+    background: #e94343;
+    transform: translateY(-2px);
+}
+
+.account-section button:focus-visible {
+    outline: 2px solid #ff5a5a;
+    outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+    .my-account {
+        margin: 35px auto 60px;
+        padding: 0 15px;
+    }
+
+    .my-account > h1 {
+        font-size: 28px;
+        margin-bottom: 25px;
+    }
+
+    .account-section {
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+
+    .account-section h2 {
+        font-size: 20px;
+    }
+
+    .account-section input {
+        max-width: 100%;
+    }
+
+    .account-section button {
+        width: 100%;
+    }
+}
