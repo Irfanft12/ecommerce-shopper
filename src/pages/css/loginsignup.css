@@ -85,6 +85,23 @@
 .loginsignup-container button.auth-toggle-btn:focus {
     outline: none;
 }
+
+.forgot-password-link {
+    margin-top: 15px;
+    text-align: right;
+}
+
+.forgot-password-link .auth-toggle-btn {
+    font-size: 15px;
+}
+
+.forgot-password-note {
+    margin-top: 15px;
+    color: #777777;
+    font-size: 13px;
+    text-align: center;
+}
+
 @media (max-width: 767px) {
     .loginsignup {
         padding-top: 50px;
