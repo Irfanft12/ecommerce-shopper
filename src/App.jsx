@@ -6,6 +6,7 @@ import Navbar from './components/navbar/Navbar'
 import Cart from './pages/Cart'
 import Checkout from './pages/Checkout'
 import OrderHistory from './pages/OrderHistory';
+import MyAccount from './pages/MyAccount'
 import LoginSignup from './pages/LoginSignup'
 import Footer from './components/footer/Footer'
 
@@ -31,6 +32,7 @@ function App() {
           <Route path='cart' element={<Cart />} />
           <Route path='/checkout' element={<Checkout />} />
           <Route path='/orders' element={<OrderHistory />} />
+          <Route path='/account' element={<MyAccount />} />
           <Route path='login' element={<LoginSignup />} />
         </Routes>
         <Footer />
