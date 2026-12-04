@@ -1,6 +1,6 @@
-
 import { useContext, useEffect, useState } from "react"
 import { ShopContext } from "../context/shopContext"
+import "./css/myAccount.css"
 
 export default function MyAccount() {
     const { currentUser, setCurrentUser, closeMobileMenu } =
