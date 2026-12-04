@@ -79,6 +79,10 @@
     background: #e94343;
     transform: translateY(-2px);
 }
+.account-section button:focus {
+    background: #e94343;
+    outline: none;
+}
 
 .account-section button:focus-visible {
     outline: 2px solid #ff5a5a;
